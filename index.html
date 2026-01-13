@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍길동 | 소프트웨어 개발자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff6b4a',
+                        secondary: '#ff8566',
+                        dark: '#0d1117',
+                        darker: '#080b10',
+                        card: '#111921',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .profile-ring {
+            position: relative;
+        }
+        .profile-ring::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #ff6b4a;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        .profile-ring::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed #ff6b4a;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .tech-stack-item {
+            position: relative;
+        }
+        .tech-stack-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 20px;
+            background: rgba(255,255,255,0.2);
+        }
+        .tech-stack-item:last-child::after {
+            display: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-darker text-gray-100">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-darker/90 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="text-xl font-semibold text-white">홍길동</a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white transition-colors">Projects</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contacts</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-gray-300 hover:text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#home" class="block py-2 text-gray-400 hover:text-white transition-colors">Home</a>
+                <a href="#about" class="block py-2 text-gray-400 hover:text-white transition-colors">About</a>
+                <a href="#projects" class="block py-2 text-gray-400 hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="block py-2 text-gray-400 hover:text-white transition-colors">Contacts</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center px-4 pt-16">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <!-- Left Content -->
+                <div class="flex-1 text-center lg:text-left">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-2">
+                        Hello<span class="text-primary">.</span>
+                    </h2>
+                    <p class="text-2xl sm:text-3xl text-gray-300 mb-2">I'm 홍길동</p>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8">
+                        Software Developer
+                    </h1>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-md font-medium transition-colors">
+                            Got a project?
+                        </a>
+                        <a href="#" class="px-6 py-3 border border-gray-600 text-white hover:border-primary hover:text-primary rounded-md font-medium transition-all">
+                            My resume
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content - Profile Image -->
+                <div class="flex-1 flex justify-center lg:justify-end">
+                    <div class="relative">
+                        <!-- Navigation Arrows -->
+                        <button class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 text-gray-600 hover:text-primary transition-colors hidden lg:block">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 text-gray-600 hover:text-primary transition-colors hidden lg:block">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Profile Image Container -->
+                        <div class="profile-ring w-64 h-64 sm:w-80 sm:h-80">
+                            <div class="w-full h-full rounded-full bg-gradient-to-b from-gray-700 to-dark overflow-hidden border-4 border-dark">
+                                <!-- Placeholder Image -->
+                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-b from-gray-600 to-gray-800">
+                                    <svg class="w-32 h-32 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Bar -->
+    <section class="py-8 border-t border-b border-gray-800/50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-0">
+                <div class="tech-stack-item px-4 sm:px-8 py-2">
+                    <span class="text-gray-500 text-sm sm:text-base">HTML5</span>
+                </div>
+                <div class="tech-stack-item px-4 sm:px-8 py-2">
+                    <span class="text-gray-500 text-sm sm:text-base">CSS</span>
+                </div>
+                <div class="tech-stack-item px-4 sm:px-8 py-2">
+                    <span class="text-gray-500 text-sm sm:text-base">Javascript</span>
+                </div>
+                <div class="tech-stack-item px-4 sm:px-8 py-2">
+                    <span class="text-gray-500 text-sm sm:text-base">Node.js</span>
+                </div>
+                <div class="tech-stack-item px-4 sm:px-8 py-2">
+                    <span class="text-gray-500 text-sm sm:text-base">React</span>
+                </div>
+                <div class="tech-stack-item px-4 sm:px-8 py-2">
+                    <span class="text-gray-500 text-sm sm:text-base">Git</span>
+                </div>
+                <div class="tech-stack-item px-4 sm:px-8 py-2">
+                    <span class="text-gray-500 text-sm sm:text-base">Github</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-12 lg:gap-20">
+                <!-- Services List -->
+                <div class="lg:w-1/3 space-y-8">
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-14 h-14 rounded-lg bg-card flex items-center justify-center border border-gray-800 group-hover:border-primary transition-colors">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <span class="text-white font-medium">Website Development</span>
+                    </div>
+
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-14 h-14 rounded-lg bg-card flex items-center justify-center border border-gray-800 group-hover:border-primary transition-colors">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-white font-medium">App Development</span>
+                    </div>
+
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-14 h-14 rounded-lg bg-card flex items-center justify-center border border-gray-800 group-hover:border-primary transition-colors">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                            </svg>
+                        </div>
+                        <span class="text-white font-medium">Website Hosting</span>
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="lg:w-2/3">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">About me</h2>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        저는 소프트웨어 개발에 대한 열정을 가진 개발자입니다.
+                        처음에는 사진 촬영에서 시작하여 무언가를 처음부터 만드는 과정을
+                        사랑하게 되었습니다. 그 이후로 배우고 만드는 것에 대한 사랑을
+                        충족시켜주는 소프트웨어 개발에 빠져들게 되었습니다.
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="flex flex-wrap gap-8 sm:gap-16">
+                        <div>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl sm:text-5xl font-bold text-white">120</span>
+                                <span class="text-2xl text-primary font-bold">+</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-1">Completed<br>Projects</p>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl sm:text-5xl font-bold text-white">95</span>
+                                <span class="text-2xl text-primary font-bold">%</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-1">Client<br>satisfaction</p>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl sm:text-5xl font-bold text-white">10</span>
+                                <span class="text-2xl text-primary font-bold">+</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-1">Years of<br>experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Projects</h2>
+                <div class="w-1 h-12 bg-primary mx-auto"></div>
+            </div>
+
+            <!-- Project Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="project-card bg-card rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="h-48 bg-gradient-to-br from-primary/20 to-secondary/10 flex items-center justify-center">
+                        <span class="text-6xl group-hover:scale-110 transition-transform">🛒</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">E-Commerce 웹사이트</h3>
+                        <p class="text-gray-400 text-sm mb-4">React와 Redux를 활용한 온라인 쇼핑몰 프로젝트입니다.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-darker text-primary text-xs rounded-full border border-gray-800">React</span>
+                            <span class="px-3 py-1 bg-darker text-primary text-xs rounded-full border border-gray-800">Redux</span>
+                            <span class="px-3 py-1 bg-darker text-primary text-xs rounded-full border border-gray-800">Tailwind</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">GitHub →</a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">Demo →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card bg-card rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="h-48 bg-gradient-to-br from-green-500/20 to-emerald-500/10 flex items-center justify-center">
+                        <span class="text-6xl group-hover:scale-110 transition-transform">📝</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">할 일 관리 앱</h3>
+                        <p class="text-gray-400 text-sm mb-4">TypeScript와 로컬 스토리지를 활용한 할 일 관리 애플리케이션입니다.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-darker text-primary text-xs rounded-full border border-gray-800">TypeScript</span>
+                            <span class="px-3 py-1 bg-darker text-primary text-xs rounded-full border border-gray-800">React</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">GitHub →</a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">Demo →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card bg-card rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="h-48 bg-gradient-to-br from-orange-500/20 to-red-500/10 flex items-center justify-center">
+                        <span class="text-6xl group-hover:scale-110 transition-transform">🌤️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">날씨 앱</h3>
+                        <p class="text-gray-400 text-sm mb-4">OpenWeather API를 활용한 실시간 날씨 정보 애플리케이션입니다.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-darker text-primary text-xs rounded-full border border-gray-800">JavaScript</span>
+                            <span class="px-3 py-1 bg-darker text-primary text-xs rounded-full border border-gray-800">API</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">GitHub →</a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">Demo →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Contact</h2>
+                <div class="w-1 h-12 bg-primary mx-auto"></div>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <p class="text-gray-400 text-center mb-12">프로젝트 협업이나 문의사항이 있으시면 연락주세요!</p>
+
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <!-- Email -->
+                    <a href="mailto:example@email.com" class="flex items-center gap-4 px-6 py-4 bg-card rounded-xl border border-gray-800 hover:border-primary/50 transition-all group">
+                        <div class="w-12 h-12 bg-darker rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-xs text-gray-500">이메일</p>
+                            <p class="text-white">example@email.com</p>
+                        </div>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/username" target="_blank" class="flex items-center gap-4 px-6 py-4 bg-card rounded-xl border border-gray-800 hover:border-primary/50 transition-all group">
+                        <div class="w-12 h-12 bg-darker rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-xs text-gray-500">GitHub</p>
+                            <p class="text-white">github.com/username</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-600 text-sm">
+                © 2024 홍길동. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
